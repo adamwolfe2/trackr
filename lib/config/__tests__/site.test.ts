@@ -27,6 +27,7 @@ const NO_CANONICAL = [
     "app/stack/[slug]/page.tsx",
 ];
 
+const CANONICAL = /canonical: (SITE_URL|`\$\{SITE_URL\}\/)/;
 const read = (file: string) => fs.readFileSync(path.join(ROOT, file), "utf-8");
 const publicFiles = fs
     .readdirSync(path.join(ROOT, "app"), { recursive: true, encoding: "utf-8" })
@@ -46,6 +47,8 @@ describe("canonical host", () => {
         for (const file of ["public/robots.txt", "public/llms.txt"]) {
             expect(read(file)).not.toContain(BARE_HOST);
         }
+        expect(read("public/robots.txt")).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
+        expect(read("public/llms.txt")).toContain(SITE_URL);
     });
 
     it("never hardcodes the bare host in a public page", () => {
@@ -53,11 +56,11 @@ describe("canonical host", () => {
         expect(publicFiles.filter((file) => read(file).includes(BARE_HOST))).toEqual([]);
     });
 
-    it("gives every public page its own canonical", () => {
+    it("gives every public page its own canonical on the www host", () => {
         const missing = publicFiles.filter((file) => {
             if (!file.endsWith("page.tsx") || NO_CANONICAL.includes(file)) return false;
             const layout = file.replace(/page\.tsx$/, "layout.tsx");
-            return !read(file).includes("canonical") && !(publicFiles.includes(layout) && read(layout).includes("canonical"));
+            return !CANONICAL.test(read(file)) && !(publicFiles.includes(layout) && CANONICAL.test(read(layout)));
         });
         expect(missing).toEqual([]);
     });

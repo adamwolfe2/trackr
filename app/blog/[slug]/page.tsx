@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!post) return {};
 
     return {
-        title: post.seoTitle ?? `${post.title} — Trackr Blog`,
-        description: post.seoDescription ?? post.description,
+        title: post.seoTitle || `${post.title} — Trackr Blog`,
+        description: post.seoDescription || post.description,
         alternates: {
             canonical: `${SITE_URL}/blog/${slug}`,
         },

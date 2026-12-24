@@ -15,7 +15,7 @@ export async function generateMetadata({
     return {
         title,
         description,
-        alternates: { canonical: `${SITE_URL}/apply/${roleSlug}` },
+        ...(role && { alternates: { canonical: `${SITE_URL}/apply/${role.slug}` } }),
         openGraph: { title, description },
     };
 }
