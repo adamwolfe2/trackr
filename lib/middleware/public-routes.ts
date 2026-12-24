@@ -1,4 +1,4 @@
-/** Clerk route patterns that need no session. proxy.ts sends everything else to /sign-in. */
+/** Clerk route patterns that need no session. For everything else, proxy.ts sends pages to /sign-in and returns 401 for /api. */
 export const PUBLIC_ROUTES = [
     "/",
     "/about",
