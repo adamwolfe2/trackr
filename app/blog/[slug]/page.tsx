@@ -7,6 +7,7 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
@@ -14,10 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!post) return {};
 
     return {
-        title: `${post.title} — Trackr Blog`,
-        description: post.description,
+        title: post.seoTitle || `${post.title} — Trackr Blog`,
+        description: post.seoDescription || post.description,
         alternates: {
-            canonical: `https://trytrackr.com/blog/${slug}`,
+            canonical: `${SITE_URL}/blog/${slug}`,
         },
         openGraph: {
             title: post.title,
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             type: "article",
             publishedTime: post.date,
             authors: [post.author],
-            url: `https://trytrackr.com/blog/${slug}`,
+            url: `${SITE_URL}/blog/${slug}`,
             images: [
                 {
                     url: post.image,
@@ -69,11 +70,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         publisher: {
             "@type": "Organization",
             name: "Trackr",
-            url: "https://trytrackr.com",
+            url: SITE_URL,
         },
         mainEntityOfPage: {
             "@type": "WebPage",
-            "@id": `https://trytrackr.com/blog/${slug}`,
+            "@id": `${SITE_URL}/blog/${slug}`,
         },
     };
 

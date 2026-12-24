@@ -12,7 +12,7 @@ import { listSurveys, getTeamLiteracyTrend } from "@/lib/actions/literacy";
 import { LiteracyClient } from "@/components/literacy/literacy-client";
 
 export const metadata: Metadata = {
-    title: "Team AI Literacy",
+    title: "Team AI Literacy — Trackr",
     description: "Measure and track your team's AI tool knowledge with pulse surveys.",
 };
 

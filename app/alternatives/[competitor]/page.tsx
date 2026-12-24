@@ -5,6 +5,7 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import type { Metadata } from "next";
 import { VS_PAGES } from "@/data/vs-pages.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static
 export const revalidate = false;
@@ -31,7 +32,7 @@ export async function generateMetadata({
         openGraph: {
             title,
             description,
-            url: `https://trytrackr.com/alternatives/${competitor}`,
+            url: `${SITE_URL}/alternatives/${competitor}`,
             images: [
                 {
                     url: "/og.png",
@@ -47,7 +48,7 @@ export async function generateMetadata({
             description,
             images: ["/og.png"],
         },
-        alternates: { canonical: `https://trytrackr.com/alternatives/${competitor}` },
+        alternates: { canonical: `${SITE_URL}/alternatives/${competitor}` },
     };
 }
 
@@ -97,13 +98,13 @@ export default async function AlternativesPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "Alternatives", item: "https://trytrackr.com/alternatives" },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "Alternatives", item: `${SITE_URL}/alternatives` },
                     {
                         "@type": "ListItem",
                         position: 3,
                         name: `${page.competitorName} Alternatives`,
-                        item: `https://trytrackr.com/alternatives/${competitor}`,
+                        item: `${SITE_URL}/alternatives/${competitor}`,
                     },
                 ],
             },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Tag, Clock } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
         title: "Changelog — Trackr",
         description:
             "Every product update, new feature, and improvement to Trackr. See what shipped and what's coming next.",
-        url: "https://trytrackr.com/changelog",
+        url: `${SITE_URL}/changelog`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Changelog" }],
     },
     twitter: {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
             "Every product update, new feature, and improvement to Trackr. See what shipped and what's coming next.",
         images: ["/og.png"],
     },
-    alternates: { canonical: "https://trytrackr.com/changelog" },
+    alternates: { canonical: `${SITE_URL}/changelog` },
 };
 
 const jsonLd = {
@@ -39,13 +40,13 @@ const jsonLd = {
     "@graph": [
         {
             "@type": "WebPage",
-            "@id": "https://trytrackr.com/changelog",
-            url: "https://trytrackr.com/changelog",
+            "@id": `${SITE_URL}/changelog`,
+            url: `${SITE_URL}/changelog`,
             name: "Changelog — Trackr",
             description:
                 "Every product update, new feature, and improvement to Trackr.",
             inLanguage: "en-US",
-            isPartOf: { "@id": "https://trytrackr.com/#website" },
+            isPartOf: { "@id": `${SITE_URL}/#website` },
         },
         {
             "@type": "BreadcrumbList",
@@ -54,13 +55,13 @@ const jsonLd = {
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: "https://trytrackr.com",
+                    item: SITE_URL,
                 },
                 {
                     "@type": "ListItem",
                     position: 2,
                     name: "Changelog",
-                    item: "https://trytrackr.com/changelog",
+                    item: `${SITE_URL}/changelog`,
                 },
             ],
         },

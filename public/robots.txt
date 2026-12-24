@@ -71,5 +71,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://trytrackr.com/sitemap.xml
-Sitemap: https://trytrackr.com/llms.xml
+Sitemap: https://www.trytrackr.com/sitemap.xml
+Sitemap: https://www.trytrackr.com/llms.xml

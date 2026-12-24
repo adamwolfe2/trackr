@@ -6,6 +6,7 @@ import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import type { Metadata } from "next";
 import { ICP_PAGES, ICP_ROLES } from "@/data/icp-pages.seed";
 import { VS_PAGES } from "@/data/vs-pages.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static
 export const revalidate = false;
@@ -24,15 +25,15 @@ export async function generateMetadata({
     if (!page) return { title: "Not Found — Trackr" };
 
     return {
-        title: `${page.title} | Trackr`,
+        title: page.title,
         description: page.description,
         openGraph: {
             title: page.title,
             description: page.description,
-            url: `https://trytrackr.com/for/${role}`,
+            url: `${SITE_URL}/for/${role}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: page.headline }],
         },
-        alternates: { canonical: `https://trytrackr.com/for/${role}` },
+        alternates: { canonical: `${SITE_URL}/for/${role}` },
     };
 }
 
@@ -59,8 +60,8 @@ export default async function IcpPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: page.headline, item: `https://trytrackr.com/for/${role}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: page.headline, item: `${SITE_URL}/for/${role}` },
                 ],
             },
         ],

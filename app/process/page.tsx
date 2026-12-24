@@ -3,6 +3,7 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
 import { ProcessPage } from "@/components/marketing/process/process-page";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Our Process — Trackr",
@@ -10,14 +11,14 @@ export const metadata: Metadata = {
         "See how Trackr researches AI tools in 7 automated steps — from site crawling to structured reports — using Firecrawl, Tavily, Perplexity, and GPT-4o.",
     keywords: ["how trackr works", "AI tool research process", "automated SaaS research", "AI research methodology", "tool evaluation process", "Firecrawl Tavily GPT research"],
     alternates: {
-        canonical: "https://trytrackr.com/process",
+        canonical: `${SITE_URL}/process`,
     },
     openGraph: {
         title: "Our Process — Trackr",
         description:
             "See how Trackr researches AI tools in 7 automated steps — from site crawling to structured reports.",
         type: "website",
-        url: "https://trytrackr.com/process",
+        url: `${SITE_URL}/process`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Research Process" }],
     },
     twitter: {

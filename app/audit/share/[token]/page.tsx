@@ -13,6 +13,7 @@ import type { Metadata } from "next";
 import type { AuditScorecard } from "@/lib/actions/audit";
 import { PACKAGE_LIST } from "@/lib/config/architect-packages";
 import type { PackageSlug } from "@/lib/config/architect-packages";
+import { SITE_URL } from "@/lib/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -337,12 +338,12 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
     const sub = await db.query.auditSubmissions.findFirst({
         where: eq(auditSubmissions.shareToken, token), columns: { companyName: true, scorecard: true },
     });
-    if (!sub) return { title: "AI Readiness Assessment", robots: { index: false } };
+    if (!sub) return { title: "AI Readiness Assessment | Trackr", robots: { index: false } };
     const sc = sub.scorecard as { aiNativeScore?: { score?: number } } | null;
     const score = sc?.aiNativeScore?.score;
     const ogUrl = `/api/og?type=audit&name=${encodeURIComponent(sub.companyName)}${score != null ? `&score=${score}` : ""}`;
     return {
-        title: `AI Readiness Assessment — ${sub.companyName}`,
+        title: `AI Readiness Assessment — ${sub.companyName} | Trackr`,
         description: `AI Readiness Assessment for ${sub.companyName}${score != null ? `. Score: ${score}/100.` : ""}`,
         openGraph: {
             title: `${sub.companyName} — AI Readiness Assessment`,
@@ -416,7 +417,7 @@ export default async function SharePage({ params }: { params: Promise<{ token: s
 
             {/* ── Nav ──────────────────────────────────────────────────────────── */}
             <nav className="border-b border-black bg-[#F3F3EF] px-6 py-3.5 flex items-center justify-between sticky top-0 z-40">
-                <a href="https://trytrackr.com" className="flex items-center gap-2 hover:opacity-60 transition-opacity">
+                <a href={SITE_URL} className="flex items-center gap-2 hover:opacity-60 transition-opacity">
                     <TrackrLogo size={18} />
                     <span className="font-mono text-sm font-semibold tracking-tight">Trackr</span>
                 </a>

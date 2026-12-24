@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getBoardReportByToken } from "@/lib/actions/board-reports";
 import { BoardReportView } from "@/components/reports/board-report-view";
 import { TrackrLogo } from "@/components/common/trackr-logo";
+import { SITE_URL } from "@/lib/config/site";
 
 export async function generateMetadata({
     params,
@@ -44,7 +45,7 @@ export default async function SharedBoardReportPage({
             {/* Header */}
             <div className="border-b border-black bg-[#F3F3EF] px-6 py-4 flex items-center justify-between">
                 <a
-                    href="https://trytrackr.com"
+                    href={SITE_URL}
                     className="flex items-center gap-2 font-serif text-xl font-medium hover:opacity-70"
                 >
                     <TrackrLogo size={24} />
@@ -79,13 +80,13 @@ export default async function SharedBoardReportPage({
                     </h3>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                         <a
-                            href="https://trytrackr.com/sign-up"
+                            href={`${SITE_URL}/sign-up`}
                             className="inline-block bg-white text-black px-6 py-2.5 font-mono text-xs uppercase tracking-wide border border-white shadow-[4px_4px_0px_0px_rgba(255,255,255,0.25)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,0.25)] transition-all"
                         >
                             Get Started Free
                         </a>
                         <a
-                            href="https://trytrackr.com/pricing"
+                            href={`${SITE_URL}/pricing`}
                             className="font-mono text-xs text-white/60 hover:text-white underline underline-offset-4"
                         >
                             View Pricing

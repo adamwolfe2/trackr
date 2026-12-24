@@ -4,19 +4,20 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Blog — Trackr",
     description: "Guides, insights, and tool recommendations for ops teams evaluating AI tools. From the Trackr team.",
     keywords: ["AI tools blog", "SaaS evaluation guides", "ops team AI tools", "RevOps blog", "AI tool reviews blog", "software evaluation insights"],
     alternates: {
-        canonical: "https://trytrackr.com/blog",
+        canonical: `${SITE_URL}/blog`,
     },
     openGraph: {
         title: "Blog — Trackr",
         description: "Guides, insights, and tool recommendations for ops teams evaluating AI tools.",
         type: "website",
-        url: "https://trytrackr.com/blog",
+        url: `${SITE_URL}/blog`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Blog" }],
     },
     twitter: {
@@ -38,14 +39,14 @@ export default async function BlogIndex() {
         "@graph": [
             {
                 "@type": "Blog",
-                "@id": "https://trytrackr.com/blog",
+                "@id": `${SITE_URL}/blog`,
                 name: "Trackr Blog",
                 description: "Guides, insights, and tool recommendations for ops teams evaluating AI tools.",
-                url: "https://trytrackr.com/blog",
+                url: `${SITE_URL}/blog`,
                 publisher: {
                     "@type": "Organization",
                     name: "Trackr",
-                    url: "https://trytrackr.com",
+                    url: SITE_URL,
                 },
             },
             {
@@ -55,7 +56,7 @@ export default async function BlogIndex() {
                 itemListElement: posts.slice(0, 20).map((post, i) => ({
                     "@type": "ListItem",
                     position: i + 1,
-                    url: `https://trytrackr.com/blog/${post.slug}`,
+                    url: `${SITE_URL}/blog/${post.slug}`,
                     name: post.title,
                 })),
             },

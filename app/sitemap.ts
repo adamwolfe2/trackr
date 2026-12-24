@@ -10,9 +10,10 @@ import { ICP_ROLES } from '@/data/icp-pages.seed';
 import { VS_COMPETITORS } from '@/data/vs-pages.seed';
 import { GLOSSARY_SLUGS } from '@/data/glossary.seed';
 import { ARCHITECT_ROLES } from '@/lib/config/architect-roles';
+import { SITE_URL } from '@/lib/config/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://trytrackr.com';
+    const baseUrl = SITE_URL;
     const posts = getAllPosts();
 
     const blogPosts = posts.map((post) => ({

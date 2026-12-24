@@ -6,6 +6,7 @@ import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import type { Metadata } from "next";
 import { VS_PAGES, VS_COMPETITORS } from "@/data/vs-pages.seed";
 import { ICP_PAGES } from "@/data/icp-pages.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static
 export const revalidate = false;
@@ -24,13 +25,13 @@ export async function generateMetadata({
     if (!page) return { title: "Not Found — Trackr" };
 
     return {
-        title: `${page.title} | Trackr`,
+        title: page.title,
         description: page.description,
         keywords: [`trackr vs ${page.competitorName.toLowerCase()}`, `${page.competitorName.toLowerCase()} alternative`, `${page.competitorName.toLowerCase()} vs trackr`, "AI tool comparison", "SaaS evaluation tool", `best ${page.competitorName.toLowerCase()} alternative 2026`],
         openGraph: {
             title: page.title,
             description: page.description,
-            url: `https://trytrackr.com/vs/${competitor}`,
+            url: `${SITE_URL}/vs/${competitor}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: `Trackr vs ${page.competitorName}` }],
         },
         twitter: {
@@ -39,7 +40,7 @@ export async function generateMetadata({
             description: page.description,
             images: ["/og.png"],
         },
-        alternates: { canonical: `https://trytrackr.com/vs/${competitor}` },
+        alternates: { canonical: `${SITE_URL}/vs/${competitor}` },
     };
 }
 
@@ -66,9 +67,9 @@ export default async function VsPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "Comparisons", item: "https://trytrackr.com/vs" },
-                    { "@type": "ListItem", position: 3, name: `Trackr vs ${page.competitorName}`, item: `https://trytrackr.com/vs/${competitor}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "Comparisons", item: `${SITE_URL}/vs` },
+                    { "@type": "ListItem", position: 3, name: `Trackr vs ${page.competitorName}`, item: `${SITE_URL}/vs/${competitor}` },
                 ],
             },
         ],

@@ -4,17 +4,18 @@ import { ArrowRight, Chrome, Search, Zap, FolderSync, CheckCircle } from "lucide
 import { currentUser } from "@clerk/nextjs/server";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
-    title: "Trackr Chrome Extension — Research Any Tool Instantly | Trackr",
+    title: "Trackr Chrome Extension — Research Any Tool Instantly",
     description: "Research any SaaS tool while you browse. Get a scored 7-dimension report without leaving the page. Save results to your team workspace. Free for all Trackr users.",
     keywords: ["trackr chrome extension", "SaaS research browser extension", "AI tool research extension", "chrome extension for SaaS", "tool research chrome", "browser extension ops"],
     openGraph: {
         title: "Trackr for Chrome — Research Any Tool Instantly",
         description: "Click any vendor site to get a scored 7-dimension research report. No tab switching. Syncs to your team workspace.",
-        url: "https://trytrackr.com/chrome",
+        url: `${SITE_URL}/chrome`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Chrome Extension" }],
     },
     twitter: {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
         description: "Research any SaaS tool while you browse. Scored reports. No tab switching.",
         images: ["/og.png"],
     },
-    alternates: { canonical: "https://trytrackr.com/chrome" },
+    alternates: { canonical: `${SITE_URL}/chrome` },
 };
 
 const HOW_IT_WORKS = [
@@ -88,7 +89,7 @@ const chromeJsonLd = {
             operatingSystem: "Chrome, Brave, Edge (Chromium)",
             applicationCategory: "BusinessApplication",
             description: "Research any SaaS tool while you browse. Get a scored 7-dimension report without leaving the page. Syncs to your team workspace automatically.",
-            url: "https://trytrackr.com/chrome",
+            url: `${SITE_URL}/chrome`,
             offers: {
                 "@type": "Offer",
                 price: "0",
@@ -100,8 +101,8 @@ const chromeJsonLd = {
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Chrome Extension", item: "https://trytrackr.com/chrome" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Chrome Extension", item: `${SITE_URL}/chrome` },
             ],
         },
         {

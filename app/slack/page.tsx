@@ -3,17 +3,18 @@ import Link from "next/link";
 import { ArrowRight, Bell, Hash, RefreshCw, BarChart2 } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
-    title: "Trackr for Slack — AI Tool Research in Your Workflow | Trackr",
+    title: "Trackr for Slack — AI Tool Research in Your Workflow",
     description: "Research any SaaS tool in under 2 minutes, right from Slack. Get scored reports, renewal alerts, and stack updates in the channels where your team already works.",
     keywords: ["trackr slack integration", "slack tool research", "AI tool research slack", "slack SaaS intelligence", "trackr slack app", "tool renewal alerts slack"],
     openGraph: {
         title: "Trackr for Slack — Tool Research Without Leaving Your Workflow",
         description: "Submit any tool URL, get a scored 7-dimension report in under 2 minutes. Renewal alerts, research notifications, and stack digest — all in Slack.",
-        url: "https://trytrackr.com/slack",
+        url: `${SITE_URL}/slack`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr for Slack" }],
     },
     twitter: {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
         description: "Research tools, get renewal alerts, and track your stack — all from Slack.",
         images: ["/og.png"],
     },
-    alternates: { canonical: "https://trytrackr.com/slack" },
+    alternates: { canonical: `${SITE_URL}/slack` },
 };
 
 const COMMANDS = [
@@ -98,7 +99,7 @@ const slackJsonLd = {
             operatingSystem: "Slack",
             applicationCategory: "BusinessApplication",
             description: "Research any SaaS tool in under 2 minutes, right from Slack. Get scored reports, renewal alerts, and stack updates in the channels where your team already works.",
-            url: "https://trytrackr.com/slack",
+            url: `${SITE_URL}/slack`,
             offers: {
                 "@type": "Offer",
                 price: "50",
@@ -110,8 +111,8 @@ const slackJsonLd = {
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Slack Integration", item: "https://trytrackr.com/slack" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Slack Integration", item: `${SITE_URL}/slack` },
             ],
         },
         {

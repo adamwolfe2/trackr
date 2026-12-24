@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -13,10 +14,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "2026 SaaS Spend Waste Report",
         description: "How much is your team wasting on SaaS? Benchmarks by company size, category breakdowns, and waste reduction playbook.",
-        url: "https://trytrackr.com/spend-report",
+        url: `${SITE_URL}/spend-report`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "2026 SaaS Spend Waste Report" }],
     },
-    alternates: { canonical: "https://trytrackr.com/spend-report" },
+    alternates: { canonical: `${SITE_URL}/spend-report` },
 };
 
 const SPEND_BY_SIZE = [
@@ -57,9 +58,9 @@ const jsonLd = {
     "@type": "Report",
     name: "2026 SaaS Spend Waste Report",
     description: "Benchmark data on SaaS spending waste by company size, waste category breakdown, and AI vs traditional tool spend analysis.",
-    author: { "@type": "Organization", name: "Trackr", url: "https://trytrackr.com" },
+    author: { "@type": "Organization", name: "Trackr", url: SITE_URL },
     datePublished: "2026-02-01",
-    url: "https://trytrackr.com/spend-report",
+    url: `${SITE_URL}/spend-report`,
 };
 
 export default function SpendReportPage() {

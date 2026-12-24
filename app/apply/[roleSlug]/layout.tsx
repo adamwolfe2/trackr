@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 import { ARCHITECT_ROLES } from "@/lib/config/architect-roles";
 
 export async function generateMetadata({
@@ -14,6 +15,7 @@ export async function generateMetadata({
     return {
         title,
         description,
+        ...(role && { alternates: { canonical: `${SITE_URL}/apply/${role.slug}` } }),
         openGraph: { title, description },
     };
 }

@@ -6,6 +6,7 @@ import { Newsreader, Geist_Mono } from "next/font/google";
 import { AnalyticsProvider } from "@/components/analytics-provider";
 import { PostHogProvider } from "@/components/posthog-provider";
 import { Toaster } from "sonner";
+import { SITE_URL } from "@/lib/config/site";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -20,16 +21,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Trackr — AI Tool Research for Ops Teams",
-    template: "%s | Trackr",
-  },
+  // No title suffix here: pages write the brand into their own titles, so a template would repeat it.
+  title: "Trackr — AI Tool Research for Ops Teams",
   description: "Submit any software tool. Get a scored research report in under 2 minutes. Your team's shared tool database, always up to date.",
-  metadataBase: new URL("https://trytrackr.com"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Trackr — Stop Researching Tools Manually",
     description: "Research agents evaluate any software tool in under 2 minutes. Scored reports. Shared team database. Always up to date.",
-    url: "https://trytrackr.com",
+    url: SITE_URL,
     siteName: "Trackr",
     locale: "en_US",
     type: "website",

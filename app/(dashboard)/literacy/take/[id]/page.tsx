@@ -10,7 +10,7 @@ import { SurveyForm } from "@/components/literacy/survey-form";
 import type { SurveyQuestion } from "@/lib/config/default-surveys";
 
 export const metadata: Metadata = {
-    title: "Take Survey",
+    title: "Take Survey — Trackr",
     description: "Complete a team AI literacy survey.",
 };
 

@@ -10,6 +10,7 @@ import { Star } from "lucide-react";
 import { CURATED_TOOLS, PRIMARY_CATEGORIES, HOT_TOOL_SLUGS } from "@/data/tools.seed";
 import { TEMPLATES } from "@/data/templates.seed";
 import { CuratedLibrary } from "@/components/research/curated-library";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "AI Tool Library — Trackr",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr AI Tool Library" }],
     },
     alternates: {
-        canonical: "https://trytrackr.com/research",
+        canonical: `${SITE_URL}/research`,
     },
 };
 
@@ -86,13 +87,13 @@ export default async function ResearchLibraryPage({
                 "@type": "CollectionPage",
                 name: "Trackr AI Tool Library",
                 description: "AI-powered SaaS tool scorecards and research reports",
-                url: "https://trytrackr.com/research",
+                url: `${SITE_URL}/research`,
             },
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: "https://trytrackr.com/research" },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: `${SITE_URL}/research` },
                 ],
             },
             {
@@ -103,7 +104,7 @@ export default async function ResearchLibraryPage({
                     "@type": "ListItem",
                     position: i + 1,
                     name: t.name,
-                    url: `https://trytrackr.com/research/${t.slug}`,
+                    url: `${SITE_URL}/research/${t.slug}`,
                 })),
             },
         ],

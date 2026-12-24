@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { currentUser } from "@clerk/nextjs/server";
 import lazy from "next/dynamic";
+import { SITE_URL } from "@/lib/config/site";
 
 // Above-fold: eager imports for first paint
 import { OffsetHero } from "@/components/marketing/offset-hero";
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: "Trackr — Stop Researching Tools Manually",
     description: "Research agents evaluate any software tool in under 2 minutes. Scored reports. Shared team database. Always up to date.",
     type: "website",
-    url: "https://trytrackr.com",
+    url: SITE_URL,
     images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr — AI Tool Research for Ops Teams" }],
   },
   twitter: {
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   alternates: {
-    canonical: "https://trytrackr.com",
+    canonical: SITE_URL,
   },
 };
 
@@ -54,18 +55,18 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://trytrackr.com/#organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Trackr",
-      url: "https://trytrackr.com",
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: "https://trytrackr.com/logo.png",
+        url: `${SITE_URL}/logo.png`,
       },
       sameAs: [],
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://trytrackr.com/#software",
+      "@id": `${SITE_URL}/#software`,
       name: "Trackr",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
@@ -76,24 +77,24 @@ const jsonLd = {
       },
       description:
         "AI-powered software tool research platform. Submit any tool, get a scored research report in under 2 minutes.",
-      url: "https://trytrackr.com",
+      url: SITE_URL,
       publisher: {
-        "@id": "https://trytrackr.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
       },
     },
     {
       "@type": "WebSite",
-      "@id": "https://trytrackr.com/#website",
-      url: "https://trytrackr.com",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "Trackr",
       publisher: {
-        "@id": "https://trytrackr.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
       },
       potentialAction: {
         "@type": "SearchAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: "https://trytrackr.com/research?q={search_term_string}",
+          urlTemplate: `${SITE_URL}/research?q={search_term_string}`,
         },
         "query-input": "required name=search_term_string",
       },

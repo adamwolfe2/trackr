@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CheckCircle, Download } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -13,10 +14,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "AI Tool Scorecard Template — Free 7-Dimension Framework",
         description: "Score any AI tool consistently in 15 minutes with this repeatable methodology.",
-        url: "https://trytrackr.com/scorecard",
+        url: `${SITE_URL}/scorecard`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "AI Tool Scorecard Template" }],
     },
-    alternates: { canonical: "https://trytrackr.com/scorecard" },
+    alternates: { canonical: `${SITE_URL}/scorecard` },
 };
 
 const DIMENSIONS = [
@@ -102,8 +103,8 @@ const jsonLd = {
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "AI Tool Scorecard Template", item: "https://trytrackr.com/scorecard" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "AI Tool Scorecard Template", item: `${SITE_URL}/scorecard` },
             ],
         },
     ],

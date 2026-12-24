@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Terms of Service — Trackr",
@@ -10,10 +11,10 @@ export const metadata: Metadata = {
         title: "Terms of Service — Trackr",
         description: "Terms and conditions for using the Trackr platform.",
         type: "website",
-        url: "https://trytrackr.com/terms",
+        url: `${SITE_URL}/terms`,
     },
     alternates: {
-        canonical: "https://trytrackr.com/terms",
+        canonical: `${SITE_URL}/terms`,
     },
 };
 

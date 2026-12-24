@@ -4,22 +4,23 @@ import { ArrowRight, Users, DollarSign, BarChart2, Search, Layers, Lightbulb, Ca
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { USE_CASE_PAGES } from "@/data/use-cases.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
-    title: "Use Cases — How Teams Use Trackr | Trackr",
+    title: "Use Cases — How Teams Use Trackr",
     description: "See how operations teams, RevOps leaders, finance teams, and founders use Trackr to research AI tools, cut SaaS waste, and build smarter stacks.",
     openGraph: {
         title: "Use Cases — How Teams Use Trackr",
         description: "See how operations teams, RevOps leaders, finance teams, and founders use Trackr to research AI tools, cut SaaS waste, and build smarter stacks.",
-        url: "https://trytrackr.com/use-cases",
+        url: `${SITE_URL}/use-cases`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Use Cases" }],
     },
-    alternates: { canonical: "https://trytrackr.com/use-cases" },
+    alternates: { canonical: `${SITE_URL}/use-cases` },
     twitter: {
         card: "summary_large_image",
-        title: "Use Cases — How Teams Use Trackr | Trackr",
+        title: "Use Cases — How Teams Use Trackr",
         description: "See how operations teams, RevOps leaders, finance teams, and founders use Trackr to research AI tools, cut SaaS waste, and build smarter stacks.",
         images: ["/og.png"],
     },
@@ -126,21 +127,21 @@ const jsonLd = {
             "@type": "ItemList",
             name: "How Teams Use Trackr — 8 Use Cases",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Vendor Evaluation Before Renewal", url: "https://trytrackr.com/for/revops" },
-                { "@type": "ListItem", position: 2, name: "New AI Tool Discovery", url: "https://trytrackr.com/for/chiefs-of-staff" },
-                { "@type": "ListItem", position: 3, name: "SaaS Stack Audit", url: "https://trytrackr.com/for/procurement" },
-                { "@type": "ListItem", position: 4, name: "Competitive Intelligence for Sales", url: "https://trytrackr.com/for/revops" },
-                { "@type": "ListItem", position: 5, name: "Post-Merger Technology Integration", url: "https://trytrackr.com/for/ops-teams" },
-                { "@type": "ListItem", position: 6, name: "AI Implementation Roadmap", url: "https://trytrackr.com/for/founders" },
-                { "@type": "ListItem", position: 7, name: "Tool Research Without Demos", url: "https://trytrackr.com/research" },
-                { "@type": "ListItem", position: 8, name: "Annual Budget Planning", url: "https://trytrackr.com/for/procurement" },
+                { "@type": "ListItem", position: 1, name: "Vendor Evaluation Before Renewal", url: `${SITE_URL}/for/revops` },
+                { "@type": "ListItem", position: 2, name: "New AI Tool Discovery", url: `${SITE_URL}/for/chiefs-of-staff` },
+                { "@type": "ListItem", position: 3, name: "SaaS Stack Audit", url: `${SITE_URL}/for/procurement` },
+                { "@type": "ListItem", position: 4, name: "Competitive Intelligence for Sales", url: `${SITE_URL}/for/revops` },
+                { "@type": "ListItem", position: 5, name: "Post-Merger Technology Integration", url: `${SITE_URL}/for/ops-teams` },
+                { "@type": "ListItem", position: 6, name: "AI Implementation Roadmap", url: `${SITE_URL}/for/founders` },
+                { "@type": "ListItem", position: 7, name: "Tool Research Without Demos", url: `${SITE_URL}/research` },
+                { "@type": "ListItem", position: 8, name: "Annual Budget Planning", url: `${SITE_URL}/for/procurement` },
             ],
         },
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Use Cases", item: "https://trytrackr.com/use-cases" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Use Cases", item: `${SITE_URL}/use-cases` },
             ],
         },
         {

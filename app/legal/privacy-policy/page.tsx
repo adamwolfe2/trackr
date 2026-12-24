@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Privacy Policy — Trackr",
     description: "How Trackr collects, uses, and protects your information, including data related to the AI Architect Program.",
-    alternates: { canonical: "https://trytrackr.com/legal/privacy-policy" },
+    alternates: { canonical: `${SITE_URL}/legal/privacy-policy` },
     robots: { index: true },
 };
 

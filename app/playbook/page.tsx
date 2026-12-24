@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CheckCircle, ArrowRight } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -13,10 +14,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "The AI-Native Ops Playbook",
         description: "How to audit, score, and optimize your AI stack. The complete guide for ops teams, RevOps managers, and founders.",
-        url: "https://trytrackr.com/playbook",
+        url: `${SITE_URL}/playbook`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "The AI-Native Ops Playbook" }],
     },
-    alternates: { canonical: "https://trytrackr.com/playbook" },
+    alternates: { canonical: `${SITE_URL}/playbook` },
 };
 
 const CHAPTERS = [
@@ -47,8 +48,8 @@ const jsonLd = {
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "The AI-Native Ops Playbook", item: "https://trytrackr.com/playbook" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "The AI-Native Ops Playbook", item: `${SITE_URL}/playbook` },
             ],
         },
     ],

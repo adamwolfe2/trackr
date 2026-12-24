@@ -3,11 +3,13 @@ import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 import { trackReferralClick } from "@/lib/actions/referrals";
 
 export const metadata: Metadata = {
     title: "Sign Up — Trackr",
     description: "Create your Trackr account and start researching AI tools.",
+    alternates: { canonical: `${SITE_URL}/sign-up` },
 };
 
 export default async function Page({

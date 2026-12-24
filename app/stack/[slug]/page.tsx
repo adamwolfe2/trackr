@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPublicProfile } from "@/lib/actions/public-profile";
 import { StackWidget } from "@/components/public/stack-widget";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/config/site";
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
     const data = await getPublicProfile(slug);
     if (!data) {
-        return { title: "Not Found" };
+        return { title: "Not Found — Trackr" };
     }
     return {
         title: `${data.workspace.name} AI Stack | Trackr`,
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             description:
                 data.profile.headline ??
                 `AI tool stack for ${data.workspace.name}. ${data.tools.length} tools tracked.`,
-            url: `https://trytrackr.com/stack/${slug}`,
+            url: `${SITE_URL}/stack/${slug}`,
             siteName: "Trackr",
             type: "website",
         },

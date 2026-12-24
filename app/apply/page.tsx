@@ -4,6 +4,7 @@ import { ArrowRight, Shield, Users, FlaskConical, TrendingUp } from "lucide-reac
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { ARCHITECT_ROLES } from "@/lib/config/architect-roles";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "The AI Architect Program — Trackr",
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "The AI Architect Program — Trackr",
         description: "Enterprise AI consultants who run circles around traditional firms. Rigorous vetting. Enterprise engagements. 20% recurring compensation.",
-        url: "https://trytrackr.com/apply",
+        url: `${SITE_URL}/apply`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr AI Architect Program" }],
     },
-    alternates: { canonical: "https://trytrackr.com/apply" },
+    alternates: { canonical: `${SITE_URL}/apply` },
 };
 
 export const revalidate = 3600;

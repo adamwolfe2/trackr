@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { GLOSSARY_TERMS } from "@/data/glossary.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -13,10 +14,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "AI & SaaS Glossary — Key Terms Explained | Trackr",
         description: "Plain-English definitions of 40+ terms used in AI tool evaluation, SaaS management, and tech stack optimization. Used by ops teams and RevOps leaders.",
-        url: "https://trytrackr.com/glossary",
+        url: `${SITE_URL}/glossary`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "AI & SaaS Glossary" }],
     },
-    alternates: { canonical: "https://trytrackr.com/glossary" },
+    alternates: { canonical: `${SITE_URL}/glossary` },
     twitter: {
         card: "summary_large_image",
         title: "AI & SaaS Glossary — Key Terms Explained | Trackr",
@@ -376,19 +377,19 @@ const jsonLd = {
             "@type": "DefinedTermSet",
             name: "AI & SaaS Glossary",
             description: "Plain-English definitions of 40+ terms used in AI tool evaluation, SaaS management, and tech stack optimization.",
-            url: "https://trytrackr.com/glossary",
+            url: `${SITE_URL}/glossary`,
             hasDefinedTerm: ALL_TERMS.map((t) => ({
                 "@type": "DefinedTerm",
                 name: t.term,
                 description: t.definition,
-                inDefinedTermSet: "https://trytrackr.com/glossary",
+                inDefinedTermSet: `${SITE_URL}/glossary`,
             })),
         },
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Glossary", item: "https://trytrackr.com/glossary" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Glossary", item: `${SITE_URL}/glossary` },
             ],
         },
         {
