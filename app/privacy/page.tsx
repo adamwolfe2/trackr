@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Privacy Policy — Trackr",
@@ -10,10 +11,10 @@ export const metadata: Metadata = {
         title: "Privacy Policy — Trackr",
         description: "How Trackr collects, uses, and protects your information.",
         type: "website",
-        url: "https://trytrackr.com/privacy",
+        url: `${SITE_URL}/privacy`,
     },
     alternates: {
-        canonical: "https://trytrackr.com/privacy",
+        canonical: `${SITE_URL}/privacy`,
     },
 };
 

@@ -6,19 +6,20 @@ import { EnterpriseAuditBanner } from "@/components/marketing/enterprise-audit-m
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import { PLANS } from "@/lib/config/subscriptions";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Pricing — Trackr",
     description: `Free to start. Team at ${PLANS.TEAM.price}/mo. Startup at ${PLANS.STARTUP.price}/mo. Enterprise at ${PLANS.ENTERPRISE.price}/mo.`,
     keywords: ["trackr pricing", "AI tool research pricing", "SaaS evaluation tool cost", "trackr plans", "free AI research tool", "ops team software pricing", "tool intelligence platform pricing"],
     alternates: {
-        canonical: "https://trytrackr.com/pricing",
+        canonical: `${SITE_URL}/pricing`,
     },
     openGraph: {
         title: "Pricing — Trackr",
         description: `Free to start. Team at $${PLANS.TEAM.price}/mo. Startup at $${PLANS.STARTUP.price}/mo. Enterprise at $${PLANS.ENTERPRISE.price}/mo.`,
         type: "website",
-        url: "https://trytrackr.com/pricing",
+        url: `${SITE_URL}/pricing`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Pricing" }],
     },
     twitter: {
@@ -232,7 +233,7 @@ function PricingJsonLd() {
             price: c.plan.price,
             priceCurrency: "USD",
             description: c.description,
-            url: `https://trytrackr.com${c.href}`,
+            url: `${SITE_URL}${c.href}`,
         }));
 
     const softwareApp = {
@@ -241,7 +242,7 @@ function PricingJsonLd() {
         name: "Trackr",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        url: "https://trytrackr.com",
+        url: SITE_URL,
         description: "AI-powered software intelligence platform for evaluating SaaS tools.",
         offers,
     };

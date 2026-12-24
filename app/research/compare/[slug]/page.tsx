@@ -10,6 +10,7 @@ import { CURATED_TOOLS } from "@/data/tools.seed";
 import { SCORECARD_DIMENSION_LABELS } from "@/lib/types";
 import { AnimatedBar } from "@/components/common/animated-bar";
 import type { Scorecard } from "@/lib/types";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static — no DB calls
 export const revalidate = false;
@@ -33,10 +34,10 @@ export async function generateMetadata({
         openGraph: {
             title: comparison.title,
             description: comparison.description,
-            url: `https://trytrackr.com/research/compare/${slug}`,
+            url: `${SITE_URL}/research/compare/${slug}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: comparison.title }],
         },
-        alternates: { canonical: `https://trytrackr.com/research/compare/${slug}` },
+        alternates: { canonical: `${SITE_URL}/research/compare/${slug}` },
     };
 }
 
@@ -62,10 +63,10 @@ export default async function ComparisonSlugPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: "https://trytrackr.com/research" },
-                    { "@type": "ListItem", position: 3, name: "Compare Tools", item: "https://trytrackr.com/research/compare" },
-                    { "@type": "ListItem", position: 4, name: `${toolA.name} vs ${toolB.name}`, item: `https://trytrackr.com/research/compare/${slug}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: `${SITE_URL}/research` },
+                    { "@type": "ListItem", position: 3, name: "Compare Tools", item: `${SITE_URL}/research/compare` },
+                    { "@type": "ListItem", position: 4, name: `${toolA.name} vs ${toolB.name}`, item: `${SITE_URL}/research/compare/${slug}` },
                 ],
             },
             {

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Affiliate Program Agreement — Trackr",
     description: "Commission structure, payment terms, and guidelines for the Trackr affiliate program.",
-    alternates: { canonical: "https://trytrackr.com/legal/affiliate-agreement" },
+    alternates: { canonical: `${SITE_URL}/legal/affiliate-agreement` },
     robots: { index: true },
 };
 

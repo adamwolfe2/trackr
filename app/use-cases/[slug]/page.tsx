@@ -5,6 +5,7 @@ import { CheckCircle, ArrowRight, Target } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { USE_CASE_PAGES, USE_CASE_SLUGS } from "@/data/use-cases.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static — all 16 pages pre-rendered at build time
 export const revalidate = false;
@@ -28,10 +29,10 @@ export async function generateMetadata({
         openGraph: {
             title: page.title,
             description: page.description,
-            url: `https://trytrackr.com/use-cases/${slug}`,
+            url: `${SITE_URL}/use-cases/${slug}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: page.headline }],
         },
-        alternates: { canonical: `https://trytrackr.com/use-cases/${slug}` },
+        alternates: { canonical: `${SITE_URL}/use-cases/${slug}` },
         twitter: {
             card: "summary_large_image",
             title: page.title,
@@ -68,9 +69,9 @@ export default async function UseCaseDetailPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "Use Cases", item: "https://trytrackr.com/use-cases" },
-                    { "@type": "ListItem", position: 3, name: page.headline, item: `https://trytrackr.com/use-cases/${slug}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "Use Cases", item: `${SITE_URL}/use-cases` },
+                    { "@type": "ListItem", position: 3, name: page.headline, item: `${SITE_URL}/use-cases/${slug}` },
                 ],
             },
             {

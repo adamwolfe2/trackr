@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const sc = sub.scorecard as { aiNativeScore?: { score?: number } } | null;
     const score = sc?.aiNativeScore?.score;
     return {
-        title: `AI Readiness Scorecard — ${sub.companyName}`,
+        title: `AI Readiness Scorecard — ${sub.companyName} | Trackr`,
         description: `AI Readiness Assessment for ${sub.companyName}${score != null ? `. Score: ${score}/100.` : ""}`,
     };
 }

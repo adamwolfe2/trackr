@@ -1,6 +1,8 @@
 ---
 title: "Best AI Tools for Procurement Teams in 2026"
 description: "The best AI tools for procurement — from vendor research and RFP automation to contract analysis and spend management. Evaluated for modern procurement workflows."
+seoTitle: "AI Procurement Tools for Contracts, Spend and RFPs (2026)"
+seoDescription: "Compare AI procurement tools by job: Ironclad and Docusign CLM for contracts, Ramp and Zylo for spend, Loopio and Responsive for RFPs."
 date: "2026-02-26"
 author: "Trackr Team"
 tags: ["procurement", "ai tools", "vendor management", "contract management", "spend management"]

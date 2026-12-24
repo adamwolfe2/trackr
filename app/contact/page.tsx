@@ -5,19 +5,20 @@ import { ContactForm } from "@/components/marketing/contact-form";
 import { currentUser } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "Contact — Trackr",
     description: "Get in touch with the Trackr team. Questions, enterprise inquiries, or AI audit bookings.",
     keywords: ["contact trackr", "trackr support", "trackr enterprise inquiry", "AI audit booking", "trackr team contact"],
     alternates: {
-        canonical: "https://trytrackr.com/contact",
+        canonical: `${SITE_URL}/contact`,
     },
     openGraph: {
         title: "Contact — Trackr",
         description: "Get in touch with the Trackr team. Questions, enterprise inquiries, or AI audit bookings.",
         type: "website",
-        url: "https://trytrackr.com/contact",
+        url: `${SITE_URL}/contact`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Contact Trackr" }],
     },
     twitter: {
@@ -33,16 +34,16 @@ const contactJsonLd = {
     "@graph": [
         {
             "@type": "ContactPage",
-            "@id": "https://trytrackr.com/contact",
+            "@id": `${SITE_URL}/contact`,
             name: "Contact Trackr",
             description: "Get in touch with the Trackr team. Questions, enterprise inquiries, or AI audit bookings.",
-            url: "https://trytrackr.com/contact",
+            url: `${SITE_URL}/contact`,
         },
         {
             "@type": "Organization",
-            "@id": "https://trytrackr.com/#organization",
+            "@id": `${SITE_URL}/#organization`,
             name: "Trackr",
-            url: "https://trytrackr.com",
+            url: SITE_URL,
             contactPoint: {
                 "@type": "ContactPoint",
                 email: "hello@trytrackr.com",
@@ -54,8 +55,8 @@ const contactJsonLd = {
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Contact", item: "https://trytrackr.com/contact" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE_URL}/contact` },
             ],
         },
     ],

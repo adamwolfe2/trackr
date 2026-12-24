@@ -1,6 +1,8 @@
 ---
 title: "Best AI Tools for Legal Teams in 2026"
 description: "A practical guide to the best AI tools for in-house legal teams, law firms, and legal operations — covering contract review, due diligence, legal research, and document automation."
+seoTitle: "AI for Legal Teams: Best Tools for Contracts and Research"
+seoDescription: "Compare Harvey, Ironclad, Lexis+ AI, Westlaw Precision and Kira for contract review, legal research and due diligence, with picks by team size."
 date: "2026-02-20"
 author: "Trackr Team"
 tags: ["ai tools", "legal", "contract review", "legaltech", "due diligence", "legal operations"]

@@ -6,6 +6,7 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { INDUSTRY_PAGES, INDUSTRY_SLUGS } from "@/data/industries.seed";
 import { ICP_PAGES } from "@/data/icp-pages.seed";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static
 export const revalidate = false;
@@ -29,10 +30,10 @@ export async function generateMetadata({
         openGraph: {
             title: page.title,
             description: page.description,
-            url: `https://trytrackr.com/industries/${slug}`,
+            url: `${SITE_URL}/industries/${slug}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: page.headline }],
         },
-        alternates: { canonical: `https://trytrackr.com/industries/${slug}` },
+        alternates: { canonical: `${SITE_URL}/industries/${slug}` },
     };
 }
 
@@ -70,13 +71,13 @@ export default async function IndustryPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "Industries", item: "https://trytrackr.com/industries" },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "Industries", item: `${SITE_URL}/industries` },
                     {
                         "@type": "ListItem",
                         position: 3,
                         name: industryDisplayName,
-                        item: `https://trytrackr.com/industries/${slug}`,
+                        item: `${SITE_URL}/industries/${slug}`,
                     },
                 ],
             },

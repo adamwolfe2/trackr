@@ -5,26 +5,27 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
 import { VS_PAGES } from "@/data/vs-pages.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
-    title: "Trackr vs Alternatives — How We Compare | Trackr",
+    title: "Trackr vs Alternatives — How We Compare",
     description: "How does Trackr compare to G2, Capterra, Vendr, Gartner, TrustRadius, ChatGPT, and spreadsheets? Side-by-side comparisons for every major alternative.",
     openGraph: {
         title: "Trackr vs Alternatives",
         description: "Detailed comparisons of Trackr against every major SaaS research and procurement alternative.",
-        url: "https://trytrackr.com/vs",
+        url: `${SITE_URL}/vs`,
     },
-    alternates: { canonical: "https://trytrackr.com/vs" },
+    alternates: { canonical: `${SITE_URL}/vs` },
 };
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Trackr", item: "https://trytrackr.com" },
-        { "@type": "ListItem", position: 2, name: "Comparisons", item: "https://trytrackr.com/vs" },
+        { "@type": "ListItem", position: 1, name: "Trackr", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Comparisons", item: `${SITE_URL}/vs` },
     ],
 };
 

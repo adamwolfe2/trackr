@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Users, TrendingUp, DollarSign, Calendar, Link2 } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
         title: "Partners & Affiliates — Trackr",
         description:
             "Earn 20% recurring commission by referring clients to Trackr. Built for ops consultants, RevOps advisors, and AI implementation specialists.",
-        url: "https://trytrackr.com/partners",
+        url: `${SITE_URL}/partners`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr Partner Program" }],
     },
     twitter: {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
             "Earn 20% recurring commission by referring clients to Trackr. Built for ops consultants, RevOps advisors, and AI implementation specialists.",
         images: ["/og.png"],
     },
-    alternates: { canonical: "https://trytrackr.com/partners" },
+    alternates: { canonical: `${SITE_URL}/partners` },
 };
 
 const jsonLd = {
@@ -39,13 +40,13 @@ const jsonLd = {
     "@graph": [
         {
             "@type": "WebPage",
-            "@id": "https://trytrackr.com/partners",
-            url: "https://trytrackr.com/partners",
+            "@id": `${SITE_URL}/partners`,
+            url: `${SITE_URL}/partners`,
             name: "Partners & Affiliates — Trackr",
             description:
                 "Earn recurring commission by referring clients to Trackr. The Architect Partner Program is built for operations consultants and AI advisors.",
             inLanguage: "en-US",
-            isPartOf: { "@id": "https://trytrackr.com/#website" },
+            isPartOf: { "@id": `${SITE_URL}/#website` },
         },
         {
             "@type": "BreadcrumbList",
@@ -54,13 +55,13 @@ const jsonLd = {
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: "https://trytrackr.com",
+                    item: SITE_URL,
                 },
                 {
                     "@type": "ListItem",
                     position: 2,
                     name: "Partners",
-                    item: "https://trytrackr.com/partners",
+                    item: `${SITE_URL}/partners`,
                 },
             ],
         },

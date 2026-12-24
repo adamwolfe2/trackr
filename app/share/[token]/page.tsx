@@ -9,6 +9,7 @@ import { TrackrLogo } from "@/components/common/trackr-logo";
 import { ShareRadarChartLoader as ShareRadarChart } from "@/components/share/share-radar-chart-loader";
 import { MarkdownText, CompetitorAnalysisBlock } from "@/components/share/markdown-text";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 
 export const dynamic = "force-dynamic";
 
@@ -160,9 +161,9 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
             bestRating: "10",
             worstRating: "0",
         },
-        author: { "@type": "Organization", name: "Trackr", url: "https://trytrackr.com" },
+        author: { "@type": "Organization", name: "Trackr", url: SITE_URL },
         reviewBody: report.summary ?? undefined,
-        publisher: { "@type": "Organization", name: "Trackr", url: "https://trytrackr.com" },
+        publisher: { "@type": "Organization", name: "Trackr", url: SITE_URL },
     };
 
     return (
@@ -173,7 +174,7 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
             />
             {/* Header */}
             <div className="border-b border-black bg-[#F3F3EF] px-6 py-4 flex items-center justify-between">
-                <a href="https://trytrackr.com" className="flex items-center gap-2 font-serif text-xl font-medium hover:opacity-70">
+                <a href={SITE_URL} className="flex items-center gap-2 font-serif text-xl font-medium hover:opacity-70">
                     <TrackrLogo size={24} />
                     Trackr
                 </a>
@@ -606,13 +607,13 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
                     </h3>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                         <a
-                            href="https://trytrackr.com/sign-up"
+                            href={`${SITE_URL}/sign-up`}
                             className="inline-block bg-white text-black px-6 py-2.5 font-mono text-xs uppercase tracking-wide border border-white shadow-[4px_4px_0px_0px_rgba(255,255,255,0.25)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,0.25)] transition-all"
                         >
                             Get Started Free
                         </a>
                         <a
-                            href="https://trytrackr.com/pricing"
+                            href={`${SITE_URL}/pricing`}
                             className="font-mono text-xs text-white/60 hover:text-white underline underline-offset-4"
                         >
                             View Pricing

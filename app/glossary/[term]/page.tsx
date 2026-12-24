@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { GLOSSARY_TERMS, GLOSSARY_SLUGS } from "@/data/glossary.seed";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -27,7 +28,7 @@ export async function generateMetadata({
         openGraph: {
             title: `What is ${entry.term}? | Glossary | Trackr`,
             description: entry.definition,
-            url: `https://trytrackr.com/glossary/${slug}`,
+            url: `${SITE_URL}/glossary/${slug}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: `${entry.term} — Trackr Glossary` }],
         },
         twitter: {
@@ -36,7 +37,7 @@ export async function generateMetadata({
             description: entry.definition,
             images: ["/og.png"],
         },
-        alternates: { canonical: `https://trytrackr.com/glossary/${slug}` },
+        alternates: { canonical: `${SITE_URL}/glossary/${slug}` },
     };
 }
 
@@ -60,14 +61,14 @@ export default async function GlossaryTermPage({
                 "@type": "DefinedTerm",
                 name: entry.term,
                 description: entry.definition,
-                url: `https://trytrackr.com/glossary/${slug}`,
+                url: `${SITE_URL}/glossary/${slug}`,
             },
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "Glossary", item: "https://trytrackr.com/glossary" },
-                    { "@type": "ListItem", position: 3, name: entry.term, item: `https://trytrackr.com/glossary/${slug}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "Glossary", item: `${SITE_URL}/glossary` },
+                    { "@type": "ListItem", position: 3, name: entry.term, item: `${SITE_URL}/glossary/${slug}` },
                 ],
             },
             {

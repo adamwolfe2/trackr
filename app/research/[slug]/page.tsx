@@ -9,6 +9,7 @@ import { AnimatedBar } from "@/components/common/animated-bar";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 
 // Cache public tool pages for 5 minutes — fresh enough for community votes
 export const revalidate = 300;
@@ -47,11 +48,11 @@ export async function generateMetadata({
                 title: `${curated.name} — AI Scorecard`,
                 description: desc,
                 type: "article",
-                url: `https://trytrackr.com/research/${slug}`,
+                url: `${SITE_URL}/research/${slug}`,
                 images: [{ url: `/api/og?name=${encodeURIComponent(curated.name)}&score=${curated.overallScore.toFixed(1)}&category=${encodeURIComponent(curated.category)}`, width: 1200, height: 630, alt: `${curated.name} Scorecard` }],
             },
             twitter: { card: "summary_large_image", title: `${curated.name} — Scorecard`, description: desc, images: [`/api/og?name=${encodeURIComponent(curated.name)}&score=${curated.overallScore.toFixed(1)}&category=${encodeURIComponent(curated.category)}`] },
-            alternates: { canonical: `https://trytrackr.com/research/${slug}` },
+            alternates: { canonical: `${SITE_URL}/research/${slug}` },
         };
     }
 
@@ -70,7 +71,7 @@ export async function generateMetadata({
             title: `${tool.name} — Trackr Research Report`,
             description: desc,
             type: "article",
-            url: `https://trytrackr.com/research/${slug}`,
+            url: `${SITE_URL}/research/${slug}`,
             images: [{ url: `/api/og?name=${encodeURIComponent(tool.name)}`, width: 1200, height: 630, alt: `${tool.name} Research Report` }],
         },
         twitter: {
@@ -79,7 +80,7 @@ export async function generateMetadata({
             description: desc,
             images: [`/api/og?name=${encodeURIComponent(tool.name)}`],
         },
-        alternates: { canonical: `https://trytrackr.com/research/${slug}` },
+        alternates: { canonical: `${SITE_URL}/research/${slug}` },
     };
 }
 
@@ -182,9 +183,9 @@ export default async function PublicResearchPage({
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: "https://trytrackr.com/research" },
-                    { "@type": "ListItem", position: 3, name: `${tool.name} Research Report`, item: `https://trytrackr.com/research/${slug}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: `${SITE_URL}/research` },
+                    { "@type": "ListItem", position: 3, name: `${tool.name} Research Report`, item: `${SITE_URL}/research/${slug}` },
                 ],
             },
         ],
@@ -507,9 +508,9 @@ function CuratedToolPage({ tool }: { tool: CuratedTool }) {
             {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: "https://trytrackr.com/research" },
-                    { "@type": "ListItem", position: 3, name: tool.name, item: `https://trytrackr.com/research/${tool.slug}` },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "AI Tool Library", item: `${SITE_URL}/research` },
+                    { "@type": "ListItem", position: 3, name: tool.name, item: `${SITE_URL}/research/${tool.slug}` },
                 ],
             },
         ],

@@ -9,6 +9,8 @@ export interface BlogPostMeta {
   slug: string;
   title: string;
   description: string;
+  seoTitle?: string; // <title> only; the visible headline stays `title`
+  seoDescription?: string; // meta description only
   date: string;
   author: string;
   tags: string[];
@@ -99,6 +101,8 @@ export function getAllPosts(): BlogPostMeta[] {
       slug,
       title: (data.title as string) || slug,
       description: (data.description as string) || "",
+      seoTitle: data.seoTitle as string | undefined,
+      seoDescription: data.seoDescription as string | undefined,
       date: (data.date as string) || "1970-01-01",
       author: (data.author as string) || "Trackr Team",
       tags: Array.isArray(data.tags) ? data.tags : [],
@@ -126,6 +130,8 @@ export function getPostBySlug(slug: string): BlogPost | null {
         slug,
         title: (data.title as string) || slug,
         description: (data.description as string) || "",
+        seoTitle: data.seoTitle as string | undefined,
+        seoDescription: data.seoDescription as string | undefined,
         date: (data.date as string) || "1970-01-01",
         author: (data.author as string) || "Trackr Team",
         tags: Array.isArray(data.tags) ? data.tags : [],

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "AI Architect Terms of Service — Trackr",
     description: "Terms governing participation in the Trackr AI Architect Program.",
-    alternates: { canonical: "https://trytrackr.com/legal/architect-terms" },
+    alternates: { canonical: `${SITE_URL}/legal/architect-terms` },
     robots: { index: true },
 };
 

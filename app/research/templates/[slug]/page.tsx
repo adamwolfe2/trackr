@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle, Clock } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 
 // Fully static — template content comes from seed data, no DB calls
 export const revalidate = false;
@@ -27,10 +28,10 @@ export async function generateMetadata({
         openGraph: {
             title: `${template.name} — Trackr Template`,
             description: desc,
-            url: `https://trytrackr.com/research/templates/${slug}`,
+            url: `${SITE_URL}/research/templates/${slug}`,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: template.name }],
         },
-        alternates: { canonical: `https://trytrackr.com/research/templates/${slug}` },
+        alternates: { canonical: `${SITE_URL}/research/templates/${slug}` },
     };
 }
 

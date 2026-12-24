@@ -9,6 +9,7 @@ import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { auditSubmissions } from "@/lib/db/schema";
 import { sql } from "drizzle-orm";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "AI Readiness Audit — Trackr",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
         title: "AI Readiness Audit — Trackr",
         description: "Your team's AI architects. Not just a tool — a white-glove audit and implementation service with specialists who work inside enterprise organizations.",
         type: "website",
-        url: "https://trytrackr.com/audit",
+        url: `${SITE_URL}/audit`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "AI Readiness Audit — Trackr" }],
     },
     twitter: {
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
         images: ["/og.png"],
     },
     alternates: {
-        canonical: "https://trytrackr.com/audit",
+        canonical: `${SITE_URL}/audit`,
     },
 };
 
@@ -64,15 +65,15 @@ const auditJsonLd = {
     "@graph": [
         {
             "@type": "WebPage",
-            "@id": "https://trytrackr.com/audit",
+            "@id": `${SITE_URL}/audit`,
             name: "AI Readiness Audit — Trackr",
             description: "Free AI Readiness Audit for operations teams. Get a personalized AI Readiness Score, full stack analysis, and 90-day roadmap in 10 minutes.",
-            url: "https://trytrackr.com/audit",
+            url: `${SITE_URL}/audit`,
             breadcrumb: {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                    { "@type": "ListItem", position: 2, name: "AI Readiness Audit", item: "https://trytrackr.com/audit" },
+                    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                    { "@type": "ListItem", position: 2, name: "AI Readiness Audit", item: `${SITE_URL}/audit` },
                 ],
             },
         },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "FAQ — Frequently Asked Questions | Trackr",
         description: "Answers to the most common questions about Trackr: how research works, pricing, security, integrations, and how AI tool reports are generated.",
-        url: "https://trytrackr.com/faq",
+        url: `${SITE_URL}/faq`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Trackr FAQ" }],
     },
-    alternates: { canonical: "https://trytrackr.com/faq" },
+    alternates: { canonical: `${SITE_URL}/faq` },
     twitter: {
         card: "summary_large_image",
         title: "FAQ — Frequently Asked Questions | Trackr",

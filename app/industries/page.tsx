@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { INDUSTRY_PAGES } from "@/data/industries.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -13,10 +14,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: "AI Tools by Industry | Trackr",
         description: "Industry-specific AI tool research, spend tracking, and governance for 20 verticals — from fintech and healthcare to professional services and nonprofits.",
-        url: "https://trytrackr.com/industries",
+        url: `${SITE_URL}/industries`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "AI Tools by Industry — Trackr" }],
     },
-    alternates: { canonical: "https://trytrackr.com/industries" },
+    alternates: { canonical: `${SITE_URL}/industries` },
 };
 
 const jsonLd = {
@@ -31,14 +32,14 @@ const jsonLd = {
                 "@type": "ListItem",
                 position: i + 1,
                 name: page.title,
-                url: `https://trytrackr.com/industries/${page.slug}`,
+                url: `${SITE_URL}/industries/${page.slug}`,
             })),
         },
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Trackr", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Industries", item: "https://trytrackr.com/industries" },
+                { "@type": "ListItem", position: 1, name: "Trackr", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Industries", item: `${SITE_URL}/industries` },
             ],
         },
     ],

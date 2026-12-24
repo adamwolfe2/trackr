@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { VS_PAGES } from "@/data/vs-pages.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
         title: "Software Alternatives — Compare & Research Tools | Trackr",
         description:
             "Browse alternatives to popular SaaS and AI tools. See how Trackr compares to G2, Capterra, ChatGPT, Gartner, and 40+ other tools used by ops teams.",
-        url: "https://trytrackr.com/alternatives",
+        url: `${SITE_URL}/alternatives`,
         images: [
             {
                 url: "/og.png",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
             "Browse alternatives to popular SaaS and AI tools. See how Trackr compares to G2, Capterra, ChatGPT, Gartner, and 40+ other tools used by ops teams.",
         images: ["/og.png"],
     },
-    alternates: { canonical: "https://trytrackr.com/alternatives" },
+    alternates: { canonical: `${SITE_URL}/alternatives` },
 };
 
 const jsonLd = {
@@ -51,13 +52,13 @@ const jsonLd = {
             name: "Software Alternatives",
             description:
                 "Browse alternatives to popular SaaS and AI tools used by ops teams. Trackr provides AI-powered research to help teams find the best fit.",
-            url: "https://trytrackr.com/alternatives",
+            url: `${SITE_URL}/alternatives`,
         },
         {
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Alternatives", item: "https://trytrackr.com/alternatives" },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Alternatives", item: `${SITE_URL}/alternatives` },
             ],
         },
         {
@@ -67,7 +68,7 @@ const jsonLd = {
                 "@type": "ListItem",
                 position: i + 1,
                 name: `${page.competitorName} Alternatives`,
-                url: `https://trytrackr.com/alternatives/${page.competitor}`,
+                url: `${SITE_URL}/alternatives/${page.competitor}`,
             })),
         },
     ],

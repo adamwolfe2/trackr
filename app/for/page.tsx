@@ -5,26 +5,27 @@ import { MarketingNavigation } from "@/components/marketing/marketing-navigation
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
 import { ICP_PAGES } from "@/data/icp-pages.seed";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
-    title: "Trackr for Your Team — Role-Specific AI Tool Intelligence | Trackr",
+    title: "Trackr for Your Team — Role-Specific AI Tool Intelligence",
     description: "Trackr for ops teams, RevOps, founders, engineering, marketing, finance, chiefs of staff, and IT leaders. See how AI tool research works for your specific role.",
     openGraph: {
         title: "Trackr for Your Team",
         description: "Role-specific AI tool intelligence for every buyer persona — from ops teams and RevOps to founders and IT leaders.",
-        url: "https://trytrackr.com/for",
+        url: `${SITE_URL}/for`,
     },
-    alternates: { canonical: "https://trytrackr.com/for" },
+    alternates: { canonical: `${SITE_URL}/for` },
 };
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Trackr", item: "https://trytrackr.com" },
-        { "@type": "ListItem", position: 2, name: "For Teams", item: "https://trytrackr.com/for" },
+        { "@type": "ListItem", position: 1, name: "Trackr", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "For Teams", item: `${SITE_URL}/for` },
     ],
 };
 

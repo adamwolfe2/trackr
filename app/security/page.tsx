@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Shield, Lock, Eye, Server, AlertCircle, Database, Key } from "lucide-react";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import { SITE_URL } from "@/lib/config/site";
 
 export const revalidate = false;
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
         title: "Security at Trackr",
         description:
             "How Trackr protects your tool research data, workspace isolation, access controls, and our responsible disclosure policy.",
-        url: "https://trytrackr.com/security",
+        url: `${SITE_URL}/security`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "Security at Trackr" }],
     },
     twitter: {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
             "How Trackr protects your tool research data, workspace isolation, access controls, and our responsible disclosure policy.",
         images: ["/og.png"],
     },
-    alternates: { canonical: "https://trytrackr.com/security" },
+    alternates: { canonical: `${SITE_URL}/security` },
 };
 
 const jsonLd = {
@@ -39,14 +40,14 @@ const jsonLd = {
     "@graph": [
         {
             "@type": "WebPage",
-            "@id": "https://trytrackr.com/security",
-            url: "https://trytrackr.com/security",
+            "@id": `${SITE_URL}/security`,
+            url: `${SITE_URL}/security`,
             name: "Security — Trackr",
             description:
                 "How Trackr protects your tool research data, workspace isolation, and access controls.",
             inLanguage: "en-US",
             about: { "@type": "Thing", name: "Information Security" },
-            isPartOf: { "@id": "https://trytrackr.com/#website" },
+            isPartOf: { "@id": `${SITE_URL}/#website` },
         },
         {
             "@type": "BreadcrumbList",
@@ -55,13 +56,13 @@ const jsonLd = {
                     "@type": "ListItem",
                     position: 1,
                     name: "Home",
-                    item: "https://trytrackr.com",
+                    item: SITE_URL,
                 },
                 {
                     "@type": "ListItem",
                     position: 2,
                     name: "Security",
-                    item: "https://trytrackr.com/security",
+                    item: `${SITE_URL}/security`,
                 },
             ],
         },

@@ -7,6 +7,7 @@ import { AnimatedBar } from "@/components/common/animated-bar";
 import { MarketingNavigation } from "@/components/marketing/marketing-navigation";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/config/site";
 
 // Revalidate every 60s — public tool reports update infrequently
 export const revalidate = 60;
@@ -48,7 +49,10 @@ export async function generateMetadata({
     const slugs = (toolsParam ?? "").split(",").map(s => s.trim()).filter(s => /^[a-z0-9-]+$/.test(s)).slice(0, 2);
 
     if (slugs.length < 2) {
-        return { title: "Compare Tools — Trackr" };
+        return {
+            title: "Compare Tools — Trackr",
+            alternates: { canonical: `${SITE_URL}/research/compare` },
+        };
     }
 
     const names = await Promise.all(
@@ -72,7 +76,7 @@ export async function generateMetadata({
             description,
             images: [{ url: "/og.png", width: 1456, height: 816, alt: title }],
         },
-        alternates: { canonical: `https://trytrackr.com/research/compare?tools=${slugs.join(",")}` },
+        alternates: { canonical: `${SITE_URL}/research/compare?tools=${slugs.join(",")}` },
     };
 }
 
@@ -96,9 +100,9 @@ export default async function PublicComparePage({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://trytrackr.com" },
-                { "@type": "ListItem", position: 2, name: "Research Library", item: "https://trytrackr.com/research" },
-                { "@type": "ListItem", position: 3, name: `${left.tool.name} vs ${right.tool.name}`, item: `https://trytrackr.com/research/compare?tools=${slugs.join(",")}` },
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                { "@type": "ListItem", position: 2, name: "Research Library", item: `${SITE_URL}/research` },
+                { "@type": "ListItem", position: 3, name: `${left.tool.name} vs ${right.tool.name}`, item: `${SITE_URL}/research/compare?tools=${slugs.join(",")}` },
             ],
         }
         : null;

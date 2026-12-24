@@ -4,19 +4,20 @@ import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { currentUser } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { SITE_URL } from "@/lib/config/site";
 
 export const metadata: Metadata = {
     title: "About — Trackr",
     description: "Trackr helps operations teams research, evaluate, and track AI tools with intelligence — not spreadsheets.",
     keywords: ["about trackr", "trackr mission", "AI tool research company", "SaaS intelligence platform", "ops team tools", "AI stack management company"],
     alternates: {
-        canonical: "https://trytrackr.com/about",
+        canonical: `${SITE_URL}/about`,
     },
     openGraph: {
         title: "About — Trackr",
         description: "Trackr helps operations teams research, evaluate, and track AI tools with intelligence — not spreadsheets.",
         type: "website",
-        url: "https://trytrackr.com/about",
+        url: `${SITE_URL}/about`,
         images: [{ url: "/og.png", width: 1456, height: 816, alt: "About Trackr" }],
     },
     twitter: {
@@ -33,8 +34,8 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Trackr",
-    url: "https://trytrackr.com",
-    logo: "https://trytrackr.com/logo.png",
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
     description: "AI tool research and intelligence platform for operations teams.",
     foundingDate: "2024",
     sameAs: [
@@ -44,7 +45,7 @@ const jsonLd = {
     contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        url: "https://trytrackr.com/audit",
+        url: `${SITE_URL}/audit`,
     },
 };
 

@@ -12,7 +12,7 @@ import { getWorkspaceProfile } from "@/lib/actions/public-profile";
 import { PublicProfileClient } from "./client";
 
 export const metadata: Metadata = {
-    title: "Public Profile Settings",
+    title: "Public Profile Settings — Trackr",
     description: "Configure your public AI stack profile and embeddable widget.",
 };
 
