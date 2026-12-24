@@ -2,6 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { rateLimit, getRateLimitHeaders } from "@/lib/middleware/rate-limit";
+import { PUBLIC_ROUTES } from "@/lib/middleware/public-routes";
 
 // Routes that handle their own auth (API key, HMAC, webhook signature, etc.)
 // Each of these MUST implement its own authentication — see route files
@@ -27,46 +28,7 @@ const BYPASS_EXACT = [
  * auth.protect() redirects unauthenticated users to /sign-in at the edge,
  * before any layout/page code runs.
  */
-const isPublicRoute = createRouteMatcher([
-    "/",
-    "/about",
-    "/pricing",
-    "/blog(.*)",
-    "/changelog",
-    "/chrome",
-    "/contact",
-    "/deck",
-    "/for(.*)",
-    "/partners",
-    "/playbook",
-    "/privacy",
-    "/process",
-    "/research(.*)",
-    "/scorecard(.*)",
-    "/security",
-    "/slack",
-    "/spend-report",
-    "/terms",
-    "/vs(.*)",
-    "/sign-in(.*)",
-    "/sign-up(.*)",
-    "/share(.*)",
-    "/invite(.*)",
-    "/.well-known(.*)",
-    "/sitemap.xml",
-    "/robots.txt",
-    "/apple-icon.png",
-    "/advertise",
-    "/advertise/(.*)",
-    "/admin(.*)",
-    "/apply(.*)",
-    "/audit(.*)",
-    "/legal(.*)",
-    "/api/architect/apply",
-    "/api/og",
-    "/api/health",
-    "/api/votes",
-]);
+const isPublicRoute = createRouteMatcher(PUBLIC_ROUTES);
 
 function getIp(req: NextRequest): string {
     return (

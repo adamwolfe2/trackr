@@ -7,9 +7,7 @@ import { CURATED_TOOLS } from '@/data/tools.seed';
 import { TEMPLATES } from '@/data/templates.seed';
 import { COMPARISON_SLUGS } from '@/data/comparisons.seed';
 import { ICP_ROLES } from '@/data/icp-pages.seed';
-import { VS_COMPETITORS, VS_PAGES } from '@/data/vs-pages.seed';
-import { INDUSTRY_SLUGS } from '@/data/industries.seed';
-import { USE_CASE_SLUGS } from '@/data/use-cases.seed';
+import { VS_COMPETITORS } from '@/data/vs-pages.seed';
 import { GLOSSARY_SLUGS } from '@/data/glossary.seed';
 import { ARCHITECT_ROLES } from '@/lib/config/architect-roles';
 
@@ -156,8 +154,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'weekly',
             priority: 0.7,
         },
-        { url: `${baseUrl}/use-cases`, lastModified: new Date('2026-03-05'), changeFrequency: 'monthly' as const, priority: 0.8 },
-        { url: `${baseUrl}/faq`, lastModified: new Date('2026-03-05'), changeFrequency: 'monthly' as const, priority: 0.7 },
         { url: `${baseUrl}/glossary`, lastModified: new Date('2026-03-05'), changeFrequency: 'monthly' as const, priority: 0.7 },
         {
             url: `${baseUrl}/changelog`,
@@ -210,19 +206,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'monthly' as const,
             priority: 0.8,
         })),
-        // Alternatives hub + competitor alternatives pages
-        {
-            url: `${baseUrl}/alternatives`,
-            lastModified: new Date('2026-03-05'),
-            changeFrequency: 'monthly' as const,
-            priority: 0.85,
-        },
-        ...VS_PAGES.map((p) => ({
-            url: `${baseUrl}/alternatives/${p.competitor}`,
-            lastModified: new Date('2026-03-05'),
-            changeFrequency: 'monthly' as const,
-            priority: 0.8,
-        })),
         // ICP hub + landing pages (/for)
         {
             url: `${baseUrl}/for`,
@@ -256,26 +239,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: new Date(),
             changeFrequency: 'monthly' as const,
             priority: 0.7,
-        })),
-        // Industry hub + detail pages
-        {
-            url: `${baseUrl}/industries`,
-            lastModified: new Date('2026-03-05'),
-            changeFrequency: 'monthly' as const,
-            priority: 0.8,
-        },
-        ...INDUSTRY_SLUGS.map((slug) => ({
-            url: `${baseUrl}/industries/${slug}`,
-            lastModified: new Date('2026-03-05'),
-            changeFrequency: 'monthly' as const,
-            priority: 0.75,
-        })),
-        // Use case detail pages
-        ...USE_CASE_SLUGS.map((slug) => ({
-            url: `${baseUrl}/use-cases/${slug}`,
-            lastModified: new Date('2026-03-05'),
-            changeFrequency: 'monthly' as const,
-            priority: 0.75,
         })),
         // Glossary individual term pages
         ...GLOSSARY_SLUGS.map((slug) => ({
