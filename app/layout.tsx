@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  // No title suffix added here: every page already writes the brand into its own title.
+  // No title suffix here: pages write the brand into their own titles, so a template would repeat it.
   title: "Trackr — AI Tool Research for Ops Teams",
   description: "Submit any software tool. Get a scored research report in under 2 minutes. Your team's shared tool database, always up to date.",
   metadataBase: new URL(SITE_URL),

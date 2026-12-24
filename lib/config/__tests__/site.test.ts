@@ -64,11 +64,29 @@ describe("canonical host", () => {
         });
         expect(missing).toEqual([]);
     });
+
+    it("points each page's canonical at that page's own path", () => {
+        const wrong = publicFiles.filter((file) => {
+            const paths = [...read(file).matchAll(/canonical: (?:SITE_URL|`\$\{SITE_URL\}([^`]*)`)/g)].map((m) =>
+                (m[1] ?? "").replace(/\$\{[^}]+\}/g, "*"),
+            );
+            const own = file
+                .replace(/^app|\/(page|layout)\.tsx$/g, "")
+                .replace(/\/\([^)]+\)|\/\[\[[^\]]+\]\]/g, "")
+                .replace(/\[[^\]]+\]/g, "*");
+            return paths.length > 0 && !paths.includes(own);
+        });
+        expect(wrong).toEqual([]);
+    });
 });
 
 describe("page titles", () => {
     it("adds no brand suffix in the root layout, because pages write their own", () => {
         expect(read("app/layout.tsx")).not.toMatch(/template:/);
+    });
+
+    it("adds no brand suffix to seeded titles, which already carry it", () => {
+        expect(publicFiles.filter((file) => /`\$\{page\.title\}[^`]*Trackr/.test(read(file)))).toEqual([]);
     });
 
     it("names the brand once in every seeded title", () => {
