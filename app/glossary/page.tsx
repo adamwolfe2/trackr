@@ -294,7 +294,7 @@ const GLOSSARY: GlossaryGroup[] = [
             },
             {
                 term: "Stack Rationalization",
-                definition: "The process of deliberately reducing the number of tools in a software stack by eliminating redundancies, consolidating overlapping functions, and retiring unused subscriptions. Stack rationalization projects typically reduce software spend by 15-30% for companies with 50+ employees and 20+ SaaS subscriptions.",
+                definition: "The process of deliberately reducing the number of tools in a software stack by eliminating redundancies, consolidating overlapping functions, and retiring unused subscriptions. The first savings usually come from duplicate tools and subscriptions nobody uses.",
                 link: { href: "/scorecard", label: "Use the scorecard framework" },
             },
             {
@@ -415,7 +415,7 @@ const jsonLd = {
                     name: "What is a stack rationalization?",
                     acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Stack rationalization is the process of deliberately reducing the number of tools in a software stack by eliminating redundancies, consolidating overlapping functions, and retiring unused subscriptions. Stack rationalization projects typically reduce software spend by 15-30% for companies with 50+ employees.",
+                        text: "Stack rationalization is the process of deliberately reducing the number of tools in a software stack by eliminating redundancies, consolidating overlapping functions, and retiring unused subscriptions. The first savings usually come from duplicate tools and subscriptions nobody uses.",
                     },
                 },
                 {
