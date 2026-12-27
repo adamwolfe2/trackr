@@ -2,11 +2,12 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
-import { ICP_PAGES } from "@/data/icp-pages.seed";
+import { ICP_PAGES, ICP_ROLES } from "@/data/icp-pages.seed";
 import { INDUSTRY_PAGES } from "@/data/industries.seed";
 import { USE_CASE_PAGES } from "@/data/use-cases.seed";
 import { VS_PAGES } from "@/data/vs-pages.seed";
 import { getAllPosts } from "@/lib/blog";
+import { PLANS } from "@/lib/config/subscriptions";
 import { SITE_URL } from "../site";
 
 vi.mock("@/lib/db", () => {
@@ -40,6 +41,18 @@ describe("canonical host", () => {
         const urls = (await sitemap()).map((entry) => entry.url);
         expect(urls.length).toBeGreaterThan(100);
         expect(urls.filter((url) => new URL(url).origin !== SITE_URL)).toEqual([]);
+    });
+
+    it("lists each sitemap URL once, and none that robots.txt blocks", async () => {
+        const { default: sitemap } = await import("@/app/sitemap");
+        const urls = (await sitemap()).map((entry) => entry.url);
+        expect(urls.filter((url, i) => urls.indexOf(url) !== i)).toEqual([]);
+        const blocked = [robots().rules].flat().flatMap((rule) => rule.disallow ?? []);
+        expect(urls.filter((url) => blocked.some((prefix) => new URL(url).pathname.startsWith(prefix)))).toEqual([]);
+    });
+
+    it("lets pages without their own OpenGraph block claim their own URL, not the home page", () => {
+        expect(read("app/layout.tsx")).toContain('url: "./",');
     });
 
     it("points robots.txt and llms.txt at the www host", () => {
@@ -77,6 +90,23 @@ describe("canonical host", () => {
             return paths.length > 0 && !paths.includes(own);
         });
         expect(wrong).toEqual([]);
+    });
+});
+
+describe("llms.txt facts", () => {
+    const llms = read("public/llms.txt");
+
+    it("quotes the plan prices and credits the app charges", () => {
+        for (const plan of Object.values(PLANS)) {
+            const line = llms.split("\n").find((l) => l.startsWith(`- ${plan.name} (`));
+            expect(line).toContain(`($${plan.price}${plan.price ? "/mo" : ""}): ${plan.limits.research} research credits/month`);
+        }
+    });
+
+    it("counts the comparison pages and links only roles that exist", () => {
+        expect(llms).toContain(`(${VS_PAGES.length} competitors)`);
+        const roles = [...llms.matchAll(/\/for\/([a-z-]+)/g)].map((m) => m[1]);
+        expect(roles.filter((role) => !ICP_ROLES.includes(role))).toEqual([]);
     });
 });
 

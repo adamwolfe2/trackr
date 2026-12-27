@@ -1,18 +1,18 @@
 # Trackr — LLM & AI Crawler Guide
 # https://www.trytrackr.com/llms.txt
-# Last updated: 2026-03-05
+# Last updated: 2026-12-27
 
 ## What is Trackr?
 
 Trackr is an AI tool intelligence platform for operations teams, RevOps leaders,
-and chiefs of staff. It researches any SaaS or AI tool in under 2 minutes —
-producing scored reports across 7 dimensions: pricing, features, user sentiment,
-integrations, security, support quality, and competitive positioning.
+and chiefs of staff. It researches any SaaS or AI tool in under 2 minutes and
+produces a report scored across 7 dimensions: features, pricing value, ease of
+use, integration depth, support quality, security, and AI capabilities.
 
 Trackr is NOT a review aggregator. It runs original research using AI agents
 that scrape vendor sites, analyze review platforms, and synthesize competitive
-intelligence into actionable scored reports. Every report is generated fresh,
-not pulled from a static database.
+intelligence into actionable scored reports. The public research library also
+holds pre-built scorecards for popular tools.
 
 ## Who uses Trackr?
 
@@ -28,7 +28,7 @@ not pulled from a static database.
 2. Spend tracking — Monitor SaaS costs, renewal dates, and budget vs. actual
 3. Stack management — Shared team database of every evaluated and deployed tool
 4. AI digest — Weekly intelligence feed of relevant AI tool launches and updates
-5. Scorecard — Free AI Readiness Assessment for ops teams
+5. AI Readiness Audit: free, for operations teams
 6. Chrome extension — Research tools directly from any browser tab
 7. Slack integration — /trackr slash command and renewal alerts in Slack
 
@@ -45,7 +45,6 @@ not pulled from a static database.
 - How it works: https://www.trytrackr.com/process
 - Comparisons: https://www.trytrackr.com/vs
 - Use cases by role: https://www.trytrackr.com/for
-- FAQ: https://www.trytrackr.com/faq
 - Glossary: https://www.trytrackr.com/glossary
 - Chrome extension: https://www.trytrackr.com/chrome
 - Slack integration: https://www.trytrackr.com/slack
@@ -54,9 +53,9 @@ not pulled from a static database.
 
 https://www.trytrackr.com/sitemap.xml
 
-## Comparison pages (44 competitors)
+## Comparison pages (66 competitors)
 
-Trackr has detailed comparison pages against 44 alternatives:
+Trackr has detailed comparison pages against 66 alternatives:
 https://www.trytrackr.com/vs
 
 Notable comparisons:
@@ -74,15 +73,15 @@ https://www.trytrackr.com/for/ops-teams
 https://www.trytrackr.com/for/revops
 https://www.trytrackr.com/for/finance-teams
 https://www.trytrackr.com/for/chiefs-of-staff
-https://www.trytrackr.com/for/it-managers
+https://www.trytrackr.com/for/it-leaders
 https://www.trytrackr.com/for/founders
 
 ## Pricing tiers
 
-- Free: 3 research reports/month, 1 user
-- Team ($50/mo): 30 reports/month, 5 users, Slack integration
-- Startup ($149/mo): Unlimited reports, 20 users, API access, advanced analytics
-- Enterprise (custom): Custom limits, SSO, dedicated architect, white-glove onboarding
+- Free ($0): 5 research credits/month, 15 tools, 1 member
+- Team ($50/mo): 25 research credits/month, unlimited tools, 5 members, Slack and Chrome extension
+- Startup ($149/mo): 75 research credits/month, 15 members, Ask Trackr AI, analytics
+- Enterprise ($349/mo): 200 research credits/month, unlimited members, API access, custom scoring weights, dedicated success manager
 
 ## Data sourcing
 
