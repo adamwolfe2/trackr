@@ -2,8 +2,10 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
+import { COMPARISONS } from "@/data/comparisons.seed";
 import { ICP_PAGES, ICP_ROLES } from "@/data/icp-pages.seed";
 import { INDUSTRY_PAGES } from "@/data/industries.seed";
+import { CURATED_TOOLS } from "@/data/tools.seed";
 import { USE_CASE_PAGES } from "@/data/use-cases.seed";
 import { VS_PAGES } from "@/data/vs-pages.seed";
 import { getAllPosts } from "@/lib/blog";
@@ -107,6 +109,13 @@ describe("llms.txt facts", () => {
         expect(llms).toContain(`(${VS_PAGES.length} competitors)`);
         const roles = [...llms.matchAll(/\/for\/([a-z-]+)/g)].map((m) => m[1]);
         expect(roles.filter((role) => !ICP_ROLES.includes(role))).toEqual([]);
+    });
+});
+
+describe("tool comparisons", () => {
+    it("compares only tools that are in the library, or the page is empty", () => {
+        const slugs = new Set(CURATED_TOOLS.map((tool) => tool.slug));
+        expect(COMPARISONS.filter((c) => !slugs.has(c.toolASlug) || !slugs.has(c.toolBSlug)).map((c) => c.slug)).toEqual([]);
     });
 });
 
