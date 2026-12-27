@@ -27,6 +27,7 @@ export const PUBLIC_ROUTES = [
     "/.well-known(.*)",
     "/sitemap.xml",
     "/robots.txt",
+    "/llms.txt",
     "/apple-icon.png",
     "/advertise",
     "/advertise/(.*)",

@@ -28,7 +28,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Trackr — Stop Researching Tools Manually",
     description: "Research agents evaluate any software tool in under 2 minutes. Scored reports. Shared team database. Always up to date.",
-    url: SITE_URL,
+    // "./" resolves to the page being rendered, so pages that inherit this do not claim the home URL.
+    url: "./",
     siteName: "Trackr",
     locale: "en_US",
     type: "website",
